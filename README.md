@@ -93,16 +93,16 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 
 ```powershell
 # 1. 標準調弦轉譜 (預設會自動執行 Demucs 音軌分離)
-python guitar_pipeline.py --input ANEMONE.mp3
+python guitar_pipeline.py --input your_song.mp3
 
 # 2. 跳過音軌分離以加速 (若輸入已經是純吉他音訊)
-python guitar_pipeline.py --input ANEMONE.mp3 --no-separate
+python guitar_pipeline.py --input your_song.mp3 --no-separate
 
 # 3. 支援 Drop D 調弦 (Drop D tuning: D2 A2 D3 G3 B3 E4)
-python guitar_pipeline.py --input ANEMONE.mp3 --tuning drop_d
+python guitar_pipeline.py --input your_song.mp3 --tuning drop_d
 
 # 4. 同時導出 MusicXML 以及標準 MIDI 檔案
-python guitar_pipeline.py --input ANEMONE.mp3 --save-midi --bpm 120
+python guitar_pipeline.py --input your_song.mp3 --save-midi --bpm 120
 ```
 
 ---
@@ -188,7 +188,7 @@ transcrpt/
 ## 🎼 樂譜渲染與編輯 (MuseScore 4 推薦)
 
 生成的 `.musicxml` 建議搭配免費開源的 **[MuseScore 4](https://musescore.org/)** 使用：
-1. 直接將輸出路徑中的 `ANEMONE_tab.musicxml` 拖曳進 MuseScore 4。
+1. 直接將輸出路徑中的 `your_song_tab.musicxml` 拖曳進 MuseScore 4。
 2. 軟體會自動渲染出專業排版的**「上方五線譜 + 下方六線譜」雙軌對照**。
 3. 您將能在樂譜上看到完美的擊弦、勾弦圓滑線（Slurs）與滑音斜線（Slides），且格數與弦號清晰無誤！
 4. 支援即時發聲播放，您可以邊播邊聽，對照轉譜的精準度與彈奏流暢感。

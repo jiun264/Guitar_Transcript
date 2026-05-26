@@ -198,3 +198,28 @@ transcrpt/
 ## 📄 開源授權
 
 本專案採用 **[MIT License](LICENSE)** 開源授權，歡迎自由修改與商業應用。
+# 📈 未來更新方向
+
+本專案的下一步開發計畫分為多個階段，旨在提升譜面品質、擴增功能與增強使用者體驗。以下為目前規劃的路線圖：
+
+## Phase 1 – 節拍校正與量化
+- 引入 **beat‑tracking**（如 madmom）偵測節拍，並使用 **Dynamic Time Warping (DTW)** 將音符對齊至 1/16、1/32 等節拍格子。
+- 在 `TabNote` 中加入 `quantized_start` 與 `duration`，確保譜面節奏不會漂移。
+
+## Phase 2 – 吉他技巧深度偵測
+- 訓練小型 **CNN / RNN** 模型辨識 **Bend、Vibrato、Tap** 等技巧，並於 `tab_mapper.py` 中加入 `detect_technique` 呼叫。
+- 更新 MusicXML 標籤，使譜面能正確呈現這些高級演奏技巧。
+
+## Phase 3 – 多模態對位 (Audio + Tab Database)
+- 建置本地 **FAISS** 向量索引，儲存既有吉他譜段的音符特徵。
+- 轉譜後比對資料庫，使用 **DTW** 進行微調，提升音高與和弦的正確率。
+
+## Phase 4 – 後處理 Transformer
+- 開發 `post_processor.py`，採用 **Transformer**（Music Transformer）對音符序列進行語意化優化。
+- 結合音樂理論知識圖，修正不合理的指法與節奏安排。
+
+## Phase 5 – CI、測試與使用者回饋迴路
+- 在 GitHub Actions 中加入自動化 **MusicXML** 比對測試，使用 BLEU / F1 評分。
+- UI 新增「手動校正 → 提交回饋」功能，收集使用者校正資料以持續微調模型。
+
+---

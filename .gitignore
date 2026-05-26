@@ -1,0 +1,37 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Audio files (too large for git)
+input/*.mp3
+input/*.wav
+input/*.flac
+output/
+separated/
+
+# Temp files
+temp_*.wav
+*.log
+
+# Large binaries & media
+ffmpeg.exe
+*.mp3
+*.wav
+*.flac
+*.mid
+*.musicxml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store

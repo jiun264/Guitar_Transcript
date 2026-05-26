@@ -1,0 +1,43 @@
+# ============================================================
+# Guitar Transcription Pipeline — 預設參數設定
+# ============================================================
+
+separation:
+  model: htdemucs_6s      # Demucs 模型 (htdemucs_6s 可分離吉他軌)
+  device: cuda             # cuda 或 cpu
+  shifts: 1                # 位移次數，越高越精準但越慢 (1-5)
+
+preprocessing:
+  target_sr: 22050         # 目標取樣率 (Hz)
+  normalize: true          # 是否進行振幅峰值標準化
+
+transcription:
+  onset_threshold: 0.5     # 起始音門檻 (0.0-1.0)，調低=更敏感，調高=更保守
+  frame_threshold: 0.3     # 延音門檻 (0.0-1.0)
+  min_note_length_ms: 58   # 最短音符長度 (毫秒)
+  min_frequency: 75.0      # 最低偵測頻率 (Hz)，吉他最低音 E2 ≈ 82Hz
+  max_frequency: 1400.0    # 最高偵測頻率 (Hz)，吉他最高約 E6 ≈ 1318Hz
+
+tab_mapping:
+  tuning:                  # 吉他調弦 (由低到高: 6弦→1弦)
+    - E2                   # 6弦
+    - A2                   # 5弦
+    - D3                   # 4弦
+    - G3                   # 3弦
+    - B3                   # 2弦
+    - E4                   # 1弦
+  max_fret: 22             # 最高可用格數
+  max_hand_span: 5         # 手指最大跨度 (格)
+  prefer_open_strings: true # 偏好開放弦
+  position_change_penalty: 2.0  # 左手換把位的懲罰權重
+  string_priority_weights:       # 各弦偏好權重 (越低越優先)
+    - 1.0   # 6弦
+    - 1.0   # 5弦
+    - 1.0   # 4弦
+    - 1.0   # 3弦
+    - 1.0   # 2弦
+    - 1.0   # 1弦
+
+output:
+  format: musicxml         # 輸出格式: musicxml
+  include_standard_notation: true  # 是否同時輸出五線譜
